@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>3D shirt shop</title>
+<meta name="claude:search" content="A motion graphics shop for shirts. A realistic 3D shirt spins, changes design and moves with the scroll behind and in front of giant kinetic type. Visitors drag it, put their own picture or words on it, and add shirts to a bag.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"><div id="wipe"></div><div id="word"></div></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header>
+  <a class="logo" href="#top" data-shop="name"></a>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#studio">Your design</a></nav>
+  <button id="bagBtn" type="button">Bag <b id="bagCount">0</b></button>
+</header>
+
+<main id="top">
+  <div id="film">
+    <section class="scene hero">
+      <div class="cap">
+        <h1 id="hName"></h1>
+        <p id="hText"></p>
+        <div class="row"><button id="hAdd" class="fill" type="button"></button></div>
+      </div>
+      <div class="pick" id="pick" role="group" aria-label="Choose a shirt"></div>
+    </section>
+    <section class="scene r"><div class="cap"><h2>Heavy cotton that moves</h2><p>Thick enough to hold its shape, soft enough to fold and fall.</p></div></section>
+    <section class="scene l"><div class="cap"><h2>A collar that stays flat</h2><p>Ribbed, stitched down, made to come out of the wash the same.</p></div></section>
+    <section class="scene r"><div class="cap"><h2>Printed on the back too</h2><p>Turn around. The design carries on.</p></div></section>
+    <section class="scene c"><div class="cap"><h2>Now pick your colour</h2><p><a class="btn fill" href="#shop">See all shirts</a></p></div></section>
+  </div>
+
+  <section id="shop">
+    <div class="tape" aria-hidden="true"><div id="tape"></div></div>
+    <div class="wrap"><h2>The shirts</h2><div id="grid"></div></div>
+  </section>
+
+  <section id="studio">
+    <div class="panel">
+      <h2>Put your design on it</h2>
+      <p>Choose a colour, type a word or add a picture. Drag the shirt to turn it.</p>
+      <div class="row" id="cols" role="group" aria-label="Shirt colour"></div>
+      <label for="cText">Your word</label>
+      <input id="cText" type="text" maxlength="10" value="HELLO" autocomplete="off">
+      <label for="cFile">Your picture</label>
+      <input id="cFile" type="file" accept="image/*">
+      <div class="row"><button id="cClear" type="button">Remove picture</button><button id="cSleeve" type="button">Long sleeves</button></div>
+      <div class="sizes" id="cSizes" role="group" aria-label="Size"></div>
+      <button id="cAdd" class="fill" type="button"></button>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><h2 data-shop="name"></h2><p data-shop="address"></p><p><a id="mail"></a></p><p class="note">Sample shirts, words and prices. Change them in shirts.js.</p></div></footer>
+
+<dialog id="bag" aria-labelledby="bagT"><div class="top"><h2 id="bagT">Your bag</h2><button id="bagX" type="button">Close</button></div><div id="bagL"></div><div id="bagF"></div></dialog>
+<div id="say" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="shirts.js"></script>
+<script src="mesh-tee.js"></script>
+<script src="mesh-long.js"></script>
+<script src="shirt3d.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
